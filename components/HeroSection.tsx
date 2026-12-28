@@ -1,12 +1,19 @@
 import Image from "next/image";
 import DownloadApp from "./DownloadApp";
+import { cn } from "@/lib/utils";
 
 export default function HeroSection({
   title,
   showDownload,
-}: Readonly<{ title: string; showDownload?: boolean }>) {
+  className,
+}: Readonly<{ title: string; showDownload?: boolean; className?: string }>) {
   return (
-    <section className="min-h-[500px] sm:min-h-[600px] lg:min-h-[700px] relative text-white flex items-center justify-center px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 lg:mb-44">
+    <section
+      className={cn(
+        "min-h-[500px] sm:min-h-[600px] lg:min-h-[700px] relative text-white flex items-center justify-center px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 lg:mb-44",
+        className
+      )}
+    >
       <div className="absolute inset-0 w-full h-full">
         <Image
           src="/hero.svg"
